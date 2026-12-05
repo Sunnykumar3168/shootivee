@@ -1,0 +1,11 @@
+{
+  "name": "magic-moment-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix magic-moment run dev",
+    "build": "npm --prefix magic-moment run build",
+    "start": "npm --prefix magic-moment start"
+  }
+}
+

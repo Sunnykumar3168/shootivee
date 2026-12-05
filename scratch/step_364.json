@@ -1,0 +1,24 @@
+{
+  "step_index": 364,
+  "source": "MODEL",
+  "type": "PLANNER_RESPONSE",
+  "status": "DONE",
+  "created_at": "2026-11-15T10:19:38Z",
+  "model": "gemini-3.8-flash-medium",
+  "input_tokens": 2217,
+  "cache_read_tokens": 174725,
+  "output_tokens": 3459,
+  "tool_calls": [
+    {
+      "name": "edit_file",
+      "args": {
+        "Path": "\"c:\\\\Users\\\\Pc\\\\Downloads\\\\Magic_Moment_Service\\\\magic-moment\\\\components\\\\Hero.tsx\"",
+        "Replacement": "\"          {/* Eyebrow Badge: Small text above headline */}\\n          <motion.div variants={itemVariants} className=\\\"mb-6 sm:mb-8\\\">\\n            <div className=\\\"inline-flex items-center gap-2.5 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full border border-[#FF7A00]/40 bg-[#161616]/80 backdrop-blur-md shadow-[0_0_20px_rgba(255,122,0,0.18)] transition-all duration-300 hover:border-[#FF7A00] hover:shadow-[0_0_25px_rgba(255,122,0,0.3)]\\\">\\n              {/* Pulsing camera recording indicator */}\\n              <span className=\\\"relative flex h-2 w-2\\\">\\n                <span className=\\\"animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF7A00] opacity-75\\\" />\\n                <span className=\\\"relative inline-flex rounded-full h-2 w-2 bg-[#FF7A00]\\\" />\\n              </span>\\n\\n              <Sparkles className=\\\"w-3.5 h-3.5 text-[#FF7A00]\\\" />\\n\\n              <span className=\\\"text-[#FF7A00] text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.22em] uppercase font-['Space_Grotesk',sans-serif]\\\">\\n                SHOOTIVE – CREATIVITY IN EVERY FRAME\\n              </span>\\n            </div>\\n          </motion.div>\\n\\n          {/* Main Headline */}\\n          <motion.h1\\n            variants={itemVariants}\\n            className=\\\"font-['Space_Grotesk',sans-serif] text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.08] max-w-4xl mx-auto text-balance\\\"\\n          >\\n            Every Moment Has a Story.{\\\" \\\"}\\n            <span className=\\\"block mt-2 sm:mt-3 bg-gradient-to-r from-[#FF8A00] via-[#FFA726] to-[#FF5500] bg-clip-text text-transparent drop-shadow-[0_4px_30px_rgba(255,122,0,0.35)]\\\">\\n              We Make It Extraordinary.\\n            </span>\\n          </motion.h1>\\n\\n          {/* Description Paragraph */}\\n          <motion.p\\n            variants={itemVariants}\\n            className=\\\"mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-[#B5B5B5] max-w-3xl mx-auto font-normal leading-relaxed text-pretty font-sans\\\"\\n          >\\n            We\n<truncated 3436 bytes>",
+        "Target": "\"          {/* Eyebrow Badge: Small text above headline */}\\n          <motion.div variants={itemVariants} className=\\\"mb-6 sm:mb-8\\\">\\n            <div className=\\\"inline-flex items-center gap-2.5 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full border border-[#D9A441]/40 bg-[#1C1C1C]/80 backdrop-blur-md shadow-[0_0_20px_rgba(217,164,65,0.15)] transition-all duration-300 hover:border-[#D9A441] hover:shadow-[0_0_25px_rgba(217,164,65,0.25)]\\\">\\n              {/* Pulsing camera recording indicator */}\\n              <span className=\\\"relative flex h-2 w-2\\\">\\n                <span className=\\\"animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D9A441] opacity-75\\\" />\\n                <span className=\\\"relative inline-flex rounded-full h-2 w-2 bg-[#D9A441]\\\" />\\n              </span>\\n\\n              <Sparkles className=\\\"w-3.5 h-3.5 text-[#D9A441]\\\" />\\n\\n              <span className=\\\"text-[#D9A441] text-[11px] sm:text-xs md:text-sm font-semibold tracking-[0.22em] uppercase font-['Space_Grotesk',sans-serif]\\\">\\n                MAGIC MOMENT – CREATIVITY IN EVERY FRAME\\n              </span>\\n            </div>\\n          </motion.div>\\n\\n          {/* Main Headline */}\\n          <motion.h1\\n            variants={itemVariants}\\n            className=\\\"font-['Space_Grotesk',sans-serif] text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.08] max-w-4xl mx-auto text-balance\\\"\\n          >\\n            Every Moment Has a Story.{\\\" \\\"}\\n            <span className=\\\"block mt-2 sm:mt-3 bg-gradient-to-r from-[#D9A441] via-[#F0BD5A] to-[#D9A441] bg-clip-text text-transparent drop-shadow-[0_4px_30px_rgba(217,164,65,0.35)]\\\">\\n              We Make It Extraordinary.\\n            </span>\\n          </motion.h1>\\n\\n          {/* Description Paragraph */}\\n          <motion.p\\n            variants={itemVariants}\\n            className=\\\"mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-[#B5B5B5] max-w-3xl mx-auto font-normal leading-relaxed text-pretty font-sans\\\"\\n          >\\n  \n<truncated 3386 bytes>"
+      }
+    }
+  ],
+  "truncated_fields": [
+    "tool_calls"
+  ]
+}

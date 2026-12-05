@@ -1,0 +1,737 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0B0B0B;
+  --color-foreground: #FFFFFF;
+  --color-gold: #FF7A00;
+  --color-gold-hover: #FFA033;
+  --color-orange: #FF7A00;
+  --color-orange-hover: #FFA033;
+  --color-secondary-bg: #141414;
+  --color-card-bg: #1A1A1A;
+  --color-border: #2A2A2A;
+  --color-secondary-text: #B5B5B5;
+  --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* User Prescribed Font Hierarchies */
+.font-main-heading {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 300 !important;
+}
+
+.font-section-heading {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 400 !important;
+}
+
+.font-feature-title {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.font-body-text {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 400 !important;
+}
+
+.font-number-bold {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+.font-small-label {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+}
+
+.font-heading {
+  font-family: 'Manrope', -apple-system, sans-serif;
+}
+
+.font-body {
+  font-family: 'Manrope', -apple-system, sans-serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0A0A0A;
+  color: #FFFFFF;
+  font-family: var(--font-body), system-ui, sans-serif;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Ultra-wide displays & 4K monitor balancing */
+@media (min-width: 1800px) {
+  .max-w-7xl {
+    max-width: 1600px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .max-w-7xl {
+    max-width: 1920px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF7A00;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(255, 122, 0, 0.35);
+  color: #FFFFFF;
+}
+
+/* Shootive Orange gradient text utility */
+.text-gradient-gold,
+.text-gradient-orange {
+  background: linear-gradient(135deg, #FF8A00 0%, #FFA726 50%, #FF5722 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shootive Orange shimmer animation */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-shimmer,
+.orange-shimmer {
+  background: linear-gradient(90deg, #FF7A00 0%, #FFA726 25%, #FF7A00 50%, #FFA726 75%, #FF7A00 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Cinematic gradient overlay */
+.cinematic-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.85) 0%,
+    rgba(10, 10, 10, 0.45) 40%,
+    rgba(10, 10, 10, 0.65) 70%,
+    rgba(10, 10, 10, 0.98) 100%
+  );
+}
+
+/* Animated gradient background */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient {
+  background: linear-gradient(
+    -45deg,
+    #0A0A0A,
+    #1F0E05,
+    #0A0A0A,
+    #1A0C04,
+    #0A0A0A
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* Orange glow effect */
+.orange-glow,
+.gold-glow {
+  box-shadow: 0 0 25px rgba(255, 122, 0, 0.22),
+              0 0 50px rgba(255, 122, 0, 0.08);
+}
+
+/* Card hover glow */
+.card-hover-glow:hover {
+  box-shadow: 0 0 30px rgba(255, 122, 0, 0.15),
+              0 8px 32px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 122, 0, 0.4);
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.75; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+
+/* =========================================================================
+   WHITE / LIGHT THEME STYLES (Luxury Editorial White Option)
+   ========================================================================= */
+
+html.light,
+html[data-theme="light"],
+body.light,
+[data-theme="light"] body {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+html.light main,
+[data-theme="light"] main {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+/* Light header & navigation */
+html.light header,
+[data-theme="light"] header {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light header a,
+[data-theme="light"] header a {
+  color: #334155 !important;
+}
+
+html.light header a:hover,
+[data-theme="light"] header a:hover {
+  color: #0F172A !important;
+}
+
+/* Force override all dark section canvases to white/light slate */
+html.light [class*="bg-[#08080A]"],
+html.light [class*="bg-[#0A0A0A]"],
+html.light [class*="bg-[#0A0A0C]"],
+html.light [class*="bg-[#101010]"],
+html.light [class*="bg-[#181818]"],
+[data-theme="light"] [class*="bg-[#08080A]"],
+[data-theme="light"] [class*="bg-[#0A0A0A]"],
+[data-theme="light"] [class*="bg-[#0A0A0C]"],
+[data-theme="light"] [class*="bg-[#101010]"],
+[data-theme="light"] [class*="bg-[#181818]"] {
+  background-color: #F8FAFC !important;
+}
+
+/* Force override all dark card containers to white cards */
+html.light [class*="bg-[#111116]"],
+html.light [class*="bg-[#121217]"],
+html.light [class*="bg-[#131317]"],
+html.light [class*="bg-[#141414]"],
+html.light [class*="bg-[#141416]"],
+html.light [class*="bg-[#141417]"],
+html.light [class*="bg-[#141419]"],
+html.light [class*="bg-[#161616]"],
+html.light [class*="bg-[#16161D]"],
+html.light [class*="bg-[#1C1C1C]"],
+html.light [class*="bg-[#1A1A1A]"],
+html.light [class*="bg-[#252525]"],
+[data-theme="light"] [class*="bg-[#111116]"],
+[data-theme="light"] [class*="bg-[#121217]"],
+[data-theme="light"] [class*="bg-[#131317]"],
+[data-theme="light"] [class*="bg-[#141414]"],
+[data-theme="light"] [class*="bg-[#141416]"],
+[data-theme="light"] [class*="bg-[#141417]"],
+[data-theme="light"] [class*="bg-[#141419]"],
+[data-theme="light"] [class*="bg-[#161616]"],
+[data-theme="light"] [class*="bg-[#16161D]"],
+[data-theme="light"] [class*="bg-[#1C1C1C]"],
+[data-theme="light"] [class*="bg-[#1A1A1A]"],
+[data-theme="light"] [class*="bg-[#252525]"] {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Inner badges, pills, small tags */
+html.light [class*="bg-white/["],
+html.light [class*="bg-black/["],
+[data-theme="light"] [class*="bg-white/["],
+[data-theme="light"] [class*="bg-black/["],
+html.light [class*="bg-[#161616]"],
+[data-theme="light"] [class*="bg-[#161616]"] {
+  background-color: #F1F5F9 !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* Typography in Light Mode */
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light h5,
+html.light h6,
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5,
+[data-theme="light"] h6 {
+  color: #0F172A !important;
+}
+
+html.light p,
+[data-theme="light"] p {
+  color: #475569 !important;
+}
+
+html.light [class*="text-[#B5B5B5]"],
+html.light [class*="text-[#A1A1AA]"],
+html.light [class*="text-[#71717A]"],
+html.light [class*="text-[#8E8E93]"],
+[data-theme="light"] [class*="text-[#B5B5B5]"],
+[data-theme="light"] [class*="text-[#A1A1AA]"],
+[data-theme="light"] [class*="text-[#71717A]"],
+[data-theme="light"] [class*="text-[#8E8E93]"] {
+  color: #475569 !important;
+}
+
+/* All text-white elements turn dark slate, except inside solid orange/green buttons or footer */
+html.light [class*="text-white"],
+html.light [class*="text-[#FFFFFF]"],
+[data-theme="light"] [class*="text-white"],
+[data-theme="light"] [class*="text-[#FFFFFF]"] {
+  color: #0F172A !important;
+}
+
+/* Specific text-white exceptions */
+html.light .text-transparent,
+[data-theme="light"] .text-transparent {
+  color: transparent !important;
+}
+
+html.light [class*="text-[#FF7A00]"],
+html.light [class*="text-[#FFA033]"],
+[data-theme="light"] [class*="text-[#FF7A00]"],
+[data-theme="light"] [class*="text-[#FFA033]"] {
+  color: #FF7A00 !important;
+}
+
+/* Buttons with black text or orange gradient */
+html.light [class*="from-[#FF7A00]"],
+html.light [class*="from-[#FF7A00]"] span,
+html.light [class*="from-[#FF7A00]"] svg,
+html.light [class*="bg-[#FF7A00]"],
+html.light [class*="bg-[#FF7A00]"] span,
+html.light [class*="bg-[#FF7A00]"] svg,
+[data-theme="light"] [class*="from-[#FF7A00]"],
+[data-theme="light"] [class*="from-[#FF7A00]"] span,
+[data-theme="light"] [class*="from-[#FF7A00]"] svg,
+[data-theme="light"] [class*="bg-[#FF7A00]"],
+[data-theme="light"] [class*="bg-[#FF7A00]"] span,
+[data-theme="light"] [class*="bg-[#FF7A00]"] svg {
+  color: #000000 !important;
+}
+
+/* Any dark slate/black buttons in light mode must always have white text */
+html.light [class*="bg-slate-900"],
+html.light [class*="bg-slate-900"] span,
+html.light [class*="bg-[#0F172A]"],
+html.light [class*="bg-[#0F172A]"] span,
+html.light [class*="bg-black"],
+html.light [class*="bg-black"] span,
+[data-theme="light"] [class*="bg-slate-900"],
+[data-theme="light"] [class*="bg-slate-900"] span,
+[data-theme="light"] [class*="bg-[#0F172A]"],
+[data-theme="light"] [class*="bg-[#0F172A]"] span,
+[data-theme="light"] [class*="bg-black"],
+[data-theme="light"] [class*="bg-black"] span {
+  color: #FFFFFF !important;
+}
+
+/* Number watermarks */
+html.light [class*="text-white/20"],
+html.light [class*="text-white/25"],
+html.light [class*="text-white/30"],
+html.light [class*="text-white/40"],
+[data-theme="light"] [class*="text-white/20"],
+[data-theme="light"] [class*="text-white/25"],
+[data-theme="light"] [class*="text-white/30"],
+[data-theme="light"] [class*="text-white/40"] {
+  color: #CBD5E1 !important;
+}
+
+/* Borders */
+html.light [class*="border-white"],
+html.light [class*="border-[#383838]"],
+html.light [class*="border-[#262626]"],
+html.light [class*="border-[#2A2A2A]"],
+[data-theme="light"] [class*="border-white"],
+[data-theme="light"] [class*="border-[#383838]"],
+[data-theme="light"] [class*="border-[#262626]"],
+[data-theme="light"] [class*="border-[#2A2A2A]"] {
+  border-color: #E2E8F0 !important;
+}
+
+/* Hide dark vignette & black gradient overlays in Hero */
+html.light #home [class*="ellipse_at_center,_transparent_35%"],
+html.light #home [class*="from-[#08080A]"],
+html.light #home [class*="to-[#08080A]"],
+[data-theme="light"] #home [class*="ellipse_at_center,_transparent_35%"],
+[data-theme="light"] #home [class*="from-[#08080A]"],
+[data-theme="light"] #home [class*="to-[#08080A]"] {
+  display: none !important;
+}
+
+/* =========================================================================
+   PACKAGES SECTION IN LIGHT THEME
+   ========================================================================= */
+html.light #packages,
+html.light .packages-section,
+[data-theme="light"] #packages,
+[data-theme="light"] .packages-section {
+  background-color: #F8FAFC !important;
+}
+
+html.light .package-card-standard,
+[data-theme="light"] .package-card-standard {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.03) !important;
+}
+
+html.light .package-card-popular,
+[data-theme="light"] .package-card-popular {
+  background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%) !important;
+  background-image: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%) !important;
+  border: 2px solid #FF7A00 !important;
+  box-shadow: 0 16px 45px rgba(255, 122, 0, 0.18) !important;
+}
+
+html.light .package-icon-wrap,
+[data-theme="light"] .package-icon-wrap {
+  background-color: #FFF7ED !important;
+  border-color: #FFEDD5 !important;
+}
+
+html.light .package-number,
+[data-theme="light"] .package-number {
+  color: #CBD5E1 !important;
+}
+
+html.light .package-title,
+[data-theme="light"] .package-title {
+  color: #0F172A !important;
+}
+
+html.light .package-desc,
+[data-theme="light"] .package-desc {
+  color: #64748B !important;
+}
+
+html.light .package-price,
+[data-theme="light"] .package-price {
+  color: #0F172A !important;
+}
+
+html.light .package-price-note,
+[data-theme="light"] .package-price-note {
+  color: #64748B !important;
+}
+
+html.light .package-price-row,
+[data-theme="light"] .package-price-row {
+  border-color: #E2E8F0 !important;
+}
+
+html.light .package-features-title,
+[data-theme="light"] .package-features-title {
+  color: #64748B !important;
+}
+
+html.light .package-feature-list li,
+html.light .package-feature-list li span,
+[data-theme="light"] .package-feature-list li,
+[data-theme="light"] .package-feature-list li span {
+  color: #334155 !important;
+}
+
+html.light .package-extra-badge,
+[data-theme="light"] .package-extra-badge {
+  background-color: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #334155 !important;
+}
+
+/* Package checkout buttons in both themes: Vibrant Solar Orange */
+html.light .package-checkout-btn,
+[data-theme="light"] .package-checkout-btn {
+  background: linear-gradient(to right, #FF7A00, #FF5500) !important;
+  color: #000000 !important;
+}
+html.light .package-checkout-btn span,
+[data-theme="light"] .package-checkout-btn span {
+  color: #000000 !important;
+}
+html.light .package-checkout-btn svg,
+[data-theme="light"] .package-checkout-btn svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* Footer in packages */
+html.light .packages-footer,
+[data-theme="light"] .packages-footer {
+  border-color: #E2E8F0 !important;
+}
+html.light .packages-footer div,
+[data-theme="light"] .packages-footer div {
+  color: #0F172A !important;
+}
+
+/* =========================================================================
+   SERVICES SECTION IN LIGHT THEME (White Format Cards with 3D Podiums)
+   ========================================================================= */
+html.light #services,
+html.light .services-section,
+[data-theme="light"] #services,
+[data-theme="light"] .services-section {
+  background-color: #F8FAFC !important;
+}
+
+html.light .service-card,
+[data-theme="light"] .service-card {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.02) !important;
+}
+
+html.light .service-card-title,
+[data-theme="light"] .service-card-title {
+  color: #0F172A !important;
+}
+
+html.light .service-card-desc,
+[data-theme="light"] .service-card-desc {
+  color: #64748B !important;
+}
+
+html.light .service-card-features,
+[data-theme="light"] .service-card-features {
+  border-color: #E2E8F0 !important;
+}
+
+html.light .service-card-features span,
+[data-theme="light"] .service-card-features span {
+  color: #334155 !important;
+}
+
+html.light .service-card-btn,
+[data-theme="light"] .service-card-btn {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+  color: #1E293B !important;
+}
+
+html.light .service-card-btn:hover,
+[data-theme="light"] .service-card-btn:hover {
+  background-color: #FF7A00 !important;
+  border-color: #FF7A00 !important;
+  color: #000000 !important;
+}
+
+/* =========================================================================
+   FEATURES SECTION IN LIGHT THEME (White Format Cards with 3D Holograms)
+   ========================================================================= */
+html.light #features,
+html.light .features-section,
+[data-theme="light"] #features,
+[data-theme="light"] .features-section {
+  background-color: #F8FAFC !important;
+}
+
+html.light .feature-card,
+[data-theme="light"] .feature-card {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light .feature-card:hover,
+[data-theme="light"] .feature-card:hover {
+  border-color: rgba(255, 122, 0, 0.45) !important;
+  box-shadow: 0 20px 45px rgba(255, 122, 0, 0.14) !important;
+}
+
+/* =========================================================================
+   WHY CHOOSE US ACTION RIBBON IN LIGHT THEME
+   ========================================================================= */
+html.light .why-us-ribbon,
+[data-theme="light"] .why-us-ribbon {
+  background: #FFFFFF !important;
+  background-image: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06) !important;
+}
+
+html.light .why-us-ribbon h4,
+[data-theme="light"] .why-us-ribbon h4 {
+  color: #0F172A !important;
+}
+
+html.light .why-us-ribbon p,
+[data-theme="light"] .why-us-ribbon p {
+  color: #64748B !important;
+}
+
+html.light .why-us-ribbon a[href="#packages"],
+[data-theme="light"] .why-us-ribbon a[href="#packages"] {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+html.light .why-us-ribbon a[href="#packages"]:hover,
+[data-theme="light"] .why-us-ribbon a[href="#packages"]:hover {
+  background-color: #E2E8F0 !important;
+}
+
+/* Light theme footer - Pure White background matching above section */
+html.light footer,
+[data-theme="light"] footer,
+body.light footer,
+body[data-theme="light"] footer,
+footer.footer-section[data-theme="light"],
+html.light .footer-section,
+[data-theme="light"] .footer-section {
+  background-color: #FFFFFF !important;
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  border-top: 1px solid #E2E8F0 !important;
+}
+
+html.light footer p,
+[data-theme="light"] footer p,
+footer[data-theme="light"] p {
+  color: #475569 !important;
+}
+
+html.light footer a,
+[data-theme="light"] footer a,
+footer[data-theme="light"] a {
+  color: #334155 !important;
+}
+
+html.light footer a:hover,
+[data-theme="light"] footer a:hover,
+footer[data-theme="light"] a:hover {
+  color: #FF7A00 !important;
+}
+
+html.light footer [class*="text-[#B5B5B5]"],
+[data-theme="light"] footer [class*="text-[#B5B5B5]"],
+footer[data-theme="light"] [class*="text-[#B5B5B5]"] {
+  color: #64748B !important;
+}
+
+html.light footer .logo-light-img,
+[data-theme="light"] footer .logo-light-img,
+footer[data-theme="light"] .logo-light-img {
+  display: block !important;
+}
+
+html.light footer .logo-dark-img,
+[data-theme="light"] footer .logo-dark-img,
+footer[data-theme="light"] .logo-dark-img {
+  display: none !important;
+}
+
+/* Dark theme footer - Pure Black (#0A0A0A) */
+html.dark footer,
+[data-theme="dark"] footer,
+footer[data-theme="dark"],
+html:not(.light) footer {
+  background-color: #0A0A0A !important;
+  background: #0A0A0A !important;
+  color: #FFFFFF !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark footer .logo-light-img,
+[data-theme="dark"] footer .logo-light-img,
+footer[data-theme="dark"] .logo-light-img {
+  display: none !important;
+}
+
+html.dark footer .logo-dark-img,
+[data-theme="dark"] footer .logo-dark-img,
+footer[data-theme="dark"] .logo-dark-img {
+  display: block !important;
+}
+
+/* About Section Camera HUD in Light Mode */
+html.light #about [class*="from-[#141419]"],
+[data-theme="light"] #about [class*="from-[#141419]"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+  border-color: #E2E8F0 !important;
+}
+
+html.light #about [class*="bg-[#0A0A0C]"],
+[data-theme="light"] #about [class*="bg-[#0A0A0C]"] {
+  background-color: #FFFFFF !important;
+}
+
+html.light #about .font-mono,
+[data-theme="light"] #about .font-mono {
+  color: #0F172A !important;
+}
